@@ -18,6 +18,9 @@ mod. The full technical detail lives in `@changelog.md`.
 - Changed: NC Zoning Board - Core 1.2.0 or newer is now required. An older Core stops every
   redscript mod on your machine from loading, so update both together.
 - Changed: The German and Russian translations cover the search panel added in 1.1.0.
+- Changed: The guide keybind can no longer end up sharing a key with another mod's keybind. If you
+  changed the guide key from ' (apostrophe), it is back on ' after updating: set it again in the
+  F8 panel.
 
 ### v1.1.0
 

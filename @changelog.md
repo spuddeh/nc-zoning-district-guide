@@ -72,6 +72,13 @@ Requires NC Zoning Board - Core 1.2.0.
   it. Stated in the Nexus description and `release-manifest.json`.
 - German and Russian cover the 1.1.0 search panel. Both ship as their own downloads under
   `optional-files/`, so neither needs a release here to reach a player.
+- **The guide keybind's name is `nczdgOpenGuideKey`**, not `openGuideKey`, in both
+  `overridableUI` (`r6/input/nczdg.xml`) and `NCZDG_KeyOpenKey()` (`RCFAdapter.reds`). An
+  `overridableUI` name is global across every installed mod, so an unprefixed one shares a binding
+  with any other mod declaring it. RCF uses the row key as both the input name and the storage key,
+  and `DVRCF_Store.RestoreInto` reads only schema row keys, so a key rebound under the old name is
+  not carried over: the player gets `'` once and rebinds. The `NCZDGKeybind.openGuideKey` field
+  keeps its name, since `GetInt`/`SetInt` map the row key to it.
 
 ## [1.1.0] - 2026-08-07
 

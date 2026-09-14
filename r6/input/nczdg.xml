@@ -16,11 +16,14 @@
   ModifierWatch.reds), so it can be ANY key rather than one of three, and this file
   registers one action instead of four.
 
-  The overridableUI attribute names the 'openGuideKey' field on the NCZDGKeybind redscript
-  class, and it is ALSO the RCF schema row key. RCF's bundled DVRCFInput plugin writes the
-  player's chosen key into the input system through that name, so all three spellings must
-  match: this attribute, the field, and NCZDG_KeyOpenKey() in RCFAdapter.reds. A mismatch
-  fails silently, with no error in any log.
+  The overridableUI attribute is the RCF schema row key, NCZDG_KeyOpenKey() in
+  RCFAdapter.reds. RCF's bundled DVRCFInput plugin writes the player's chosen key into the
+  input system through that name, so the two spellings must match. A mismatch fails
+  silently, with no error in any log.
+
+  THE overridableUI NAME IS GLOBAL ACROSS EVERY INSTALLED MOD, NOT PER-MOD. Two mods
+  declaring the same name share one binding, so it stays prefixed with the mod name.
+  The row key is also where RCF stores the player's key, so renaming it resets that key.
 
   Without RCF the binding stays on the default below and cannot be rebound. Without Input
   Loader this file is never read, no action registers, and the listener is inert.
@@ -44,6 +47,6 @@
   </context>
 
   <mapping name="NCZDG_ToggleGuideMap" type="Button">
-    <button id="IK_SingleQuote" overridableUI="openGuideKey"/>
+    <button id="IK_SingleQuote" overridableUI="nczdgOpenGuideKey"/>
   </mapping>
 </bindings>

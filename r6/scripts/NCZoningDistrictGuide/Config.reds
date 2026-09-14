@@ -84,9 +84,9 @@ public class NCZDGConfig extends ScriptableService {
 // openGuideKey is STORAGE, NOT THE THING THE LISTENER MATCHES ON. Nothing reads it to decide
 // whether a press counts: the listener matches the input action n"NCZDG_ToggleGuide", and
 // RCF pushes this value to the DVRCFInput plugin, which overrides the key bound to the
-// `overridableUI="openGuideKey"` mapping in r6/input/nczdg.xml. The row key, the field name
-// and that XML attribute are ONE name in three places - rename any of them and the bind
-// silently stops working with no error anywhere.
+// `overridableUI="nczdgOpenGuideKey"` mapping in r6/input/nczdg.xml. The RCF row key and that
+// XML attribute are ONE name in two places - rename either and the bind silently stops working
+// with no error anywhere. The field name is free: GetInt and SetInt map the row key to it.
 //
 // The default is the apostrophe: EInputKey.IK_SingleQuote (222, verified against the RTTI
 // dump). There is no IK_Apostrophe.

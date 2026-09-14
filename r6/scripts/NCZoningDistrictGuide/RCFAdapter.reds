@@ -52,7 +52,9 @@ public func NCZDG_KeyAutoTrack() -> String { return "autoTrackMarker"; }
 // there is no error, in any log.
 public func NCZDG_KeyDefaultFilter() -> String { return "defaultInstallFilter"; }
 
-public func NCZDG_KeyOpenKey() -> String { return "openGuideKey"; }
+// The Input Loader name is global across every installed mod, so it carries the mod prefix. It
+// is also the key RCF stores the player's choice under: renaming it resets that choice.
+public func NCZDG_KeyOpenKey() -> String { return "nczdgOpenGuideKey"; }
 
 // A ModifierKeybind row is `localOnly`: RCF stores it and never pushes it to the plugin, so
 // this name only has to match the field. NCZDGModifierWatch resolves it.
