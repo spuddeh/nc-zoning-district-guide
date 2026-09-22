@@ -11,7 +11,7 @@
 //
 //              MOD SETTINGS IS NOT USED, AND MUST NOT BE REINTRODUCED. RCF 2.0.0 captures
 //              keybinds itself, through Keybind/PadKeybind/AnyKeybind/ModifierKeybind rows
-//              and a bundled DVRCFInput RED4ext plugin that applies the override. RCF 1.3.0
+//              and a bundled RED4ext plugin, RedRCFInput, that applies the override. RCF 1.3.0
 //              could not; that limit was a fact about the version, not about RCF.
 //
 //              RCF IS OPTIONAL ONLY ON PAPER. Without it the mod still runs, but the
@@ -83,7 +83,7 @@ public class NCZDGConfig extends ScriptableService {
 //
 // openGuideKey is STORAGE, NOT THE THING THE LISTENER MATCHES ON. Nothing reads it to decide
 // whether a press counts: the listener matches the input action n"NCZDG_ToggleGuide", and
-// RCF pushes this value to the DVRCFInput plugin, which overrides the key bound to the
+// RCF pushes this value to its bundled input plugin, which overrides the key bound to the
 // `overridableUI="nczdgOpenGuideKey"` mapping in r6/input/nczdg.xml. The RCF row key and that
 // XML attribute are ONE name in two places - rename either and the bind silently stops working
 // with no error anywhere. The field name is free: GetInt and SetInt map the row key to it.

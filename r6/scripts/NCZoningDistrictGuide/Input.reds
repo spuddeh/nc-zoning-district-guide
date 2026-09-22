@@ -12,7 +12,7 @@
 //
 //              THE LISTENER NEVER READS openGuideKey. It matches the ACTION name
 //              n"NCZDG_ToggleGuide"; which physical key raises that action is decided by
-//              nczdg.xml and then overridden by RCF's DVRCFInput plugin. So a wrong key in
+//              nczdg.xml and then overridden by RCF's bundled input plugin. So a wrong key in
 //              settings is not something this file can detect or report.
 //
 //              MODIFIER STATE IS NOT TRACKED HERE. It lives in NCZDGModifierWatch, on

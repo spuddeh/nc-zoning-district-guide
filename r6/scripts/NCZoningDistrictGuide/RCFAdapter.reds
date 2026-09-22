@@ -14,7 +14,7 @@
 //
 //              THIS IS THE ONLY SETTINGS UI, WITH NO EXCEPTION - the keybind included. RCF
 //              2.0.0 captures keybinds through Keybind/PadKeybind/AnyKeybind/ModifierKeybind
-//              rows and a bundled DVRCFInput RED4ext plugin that applies the override.
+//              rows and a bundled RED4ext plugin, RedRCFInput, that applies the override.
 //
 //              RCF IS OPTIONAL ONLY ON PAPER. Without it the mod runs on defaults but
 //              has no rebindable key, and RED4ext is in the chain via RCF's bundled plugin.
