@@ -40,12 +40,13 @@ A gallery of location mods, filed by district.
 
 [color=#00f0ff][size=5][b]2a. THE INSTALL FILTER[/b][/size][/color]
 The guide marks which of these location mods you already have. One button cycles the whole list:
-[list]
-[*][b]ALL[/b] - every location on file.
-[*][b]INSTALLED[/b] - only the ones already on your machine.
-[*][b]MISSING[/b] - only the ones you do not have.
-[*][b]UNKNOWN[/b] - the ones that cannot be detected either way. AMM location mods are the usual case: they ship no archive at all. Mods that ship only ArchiveXL .xl files land here too, for the same reason - nothing can see them.
-[/list]
+[table]
+[tr][th]Filter[/th][th]Shows[/th][/tr]
+[tr][td][b]ALL[/b][/td][td]Every location on file.[/td][/tr]
+[tr][td][b]INSTALLED[/b][/td][td]Only the ones already on your machine.[/td][/tr]
+[tr][td][b]MISSING[/b][/td][td]Only the ones you do not have.[/td][/tr]
+[tr][td][b]UNKNOWN[/b][/td][td]The ones the guide cannot detect either way. AMM location mods are the usual case, because they ship no archive at all. Mods that ship only ArchiveXL .xl files land here too, for the same reason.[/td][/tr]
+[/table]
 [line]
 [color=#00f0ff][size=5][b]3. A KNOWN LIMIT OF THE ROAD NETWORK[/b][/size][/color]
 A waypoint only starts routing once the world map has been opened. That is the game's own behavior: only the map can adopt a script-placed pin as your tracked waypoint.
