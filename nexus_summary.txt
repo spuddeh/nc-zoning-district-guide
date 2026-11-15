@@ -1,0 +1,1 @@
+Browse Night City's location mods from inside the game. A searchable guide lists every mod on the NC Zoning Board map by district, with photos, waypoints and teleport. Also adds counts to the world map and a notice when you enter a district.
