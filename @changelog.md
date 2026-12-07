@@ -3,7 +3,7 @@
 All notable changes to NC Zoning District Guide are documented here.
 This project uses [semantic versioning](https://semver.org/).
 
-## [Unreleased] - 1.2.0
+## [1.2.0] - 2026-12-07
 
 Requires NC Zoning Board - Core 1.2.0.
 

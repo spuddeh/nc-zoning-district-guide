@@ -3,7 +3,7 @@
 Public, user-facing changelog. Plain language, only what matters to the people playing with this
 mod. The full technical detail lives in `@changelog.md`.
 
-### [Unreleased - v1.2.0]
+### v1.2.0
 
 - New: With Map Waypoint Bug Fixes 1.2.0 or newer installed, SHOW ON MAP starts routing straight
   away, with no need to open the world map. Turn off Open the Map on Show to stay in the guide.
