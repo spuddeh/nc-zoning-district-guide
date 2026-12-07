@@ -76,7 +76,7 @@ Without it, a waypoint only starts routing once the world map has been opened. T
 A waypoint does not survive loading a save. Set it again from the guide.
 [line]
 [color=#00f0ff][size=5][b]7. IF SOMETHING LOOKS WRONG[/b][/size][/color]
-[*][b]No counts anywhere, or "NO LOCATION DATA".[/b] The registry did not load. That is the Core's side - check its requirements, and whether you have RedHttpClient or a hand-placed data file.
+[*][b]No counts anywhere, or "NO LOCATION DATA".[/b] The registry did not load. That is the Core's side - check its requirements, and whether web requests to api.nczoning.net are on in RedFunctions.ini or a data file is in place.
 [*][b]A district reads zero.[/b] Some have none on file; NCX Spaceport / Morro Rock is one. Zero and "no data" are different answers, and the guide says which.
 [*][b]Cards show a placeholder instead of a photograph.[/b] RedIMGRetriever is missing, or that location has no image on file.
 [*][b]The open key does nothing.[/b] Check it under District Guide, and that Input Loader is installed.

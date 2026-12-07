@@ -31,7 +31,7 @@ public func NCZDG_HasData() -> Bool {
   return false;
 }
 
-// Usable data that can never refresh (no RedHttpClient, serving a hand-supplied file).
+// Usable data that cannot refresh this session (web requests off; serving a cached or hand-supplied file).
 // Informational, NOT an error: counts are valid, so render them and mark them cached.
 @if(ModuleExists("NCZoning.Api"))
 public func NCZDG_IsCached() -> Bool {
