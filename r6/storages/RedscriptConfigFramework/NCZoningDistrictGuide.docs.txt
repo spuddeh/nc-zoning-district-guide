@@ -68,10 +68,12 @@ The guide marks which of these location mods you already have, and one button cy
 [*][b]UNKNOWN[/b] - the ones that cannot be detected either way. AMM location mods are the usual case: they ship no archive at all. Mods that ship only ArchiveXL .xl files land here too, for the same reason - nothing can see them.
 
 [line]
-[color=#00f0ff][size=5][b]6. A KNOWN LIMIT OF THE ROAD NETWORK[/b][/size][/color]
-A waypoint only starts routing once the world map has been opened. The guide does that for you, so you will not normally meet this.
+[color=#00f0ff][size=5][b]6. WAYPOINT LIMITS[/b][/size][/color]
+With Map Waypoint Bug Fixes 1.2.0 or newer installed, [b]Track the Waypoint[/b] starts the route straight away, with no map open.
 
-You will meet it if you turn both [b]Open the Map on Show[/b] and [b]Track the Waypoint[/b] off. The pin is then placed but draws no route until you open the map and track it yourself.
+Without it, a waypoint only starts routing once the world map has been opened. The guide does that for you, so you will not normally meet this. You will meet it if you turn both [b]Open the Map on Show[/b] and [b]Track the Waypoint[/b] off. The pin is then placed but draws no route until you open the map and track it yourself.
+
+A waypoint does not survive loading a save. Set it again from the guide.
 [line]
 [color=#00f0ff][size=5][b]7. IF SOMETHING LOOKS WRONG[/b][/size][/color]
 [*][b]No counts anywhere, or "NO LOCATION DATA".[/b] The registry did not load. That is the Core's side - check its requirements, and whether you have RedHttpClient or a hand-placed data file.

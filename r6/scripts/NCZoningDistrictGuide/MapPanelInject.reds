@@ -41,7 +41,7 @@
 //
 //              No Layer-2 resolver is needed: OnUpdateHoveredDistricts supplies the district and
 //              subdistrict enums directly, so NCZDG_ResolveFromEnum is enough.
-// Mod Version: 1.1.1
+// Mod Version: 1.2.0
 // Credits: Spuddeh (NCZoningCore)
 // ======================================================================================
 

@@ -3,8 +3,10 @@
 Public, user-facing changelog. Plain language, only what matters to the people playing with this
 mod. The full technical detail lives in `@changelog.md`.
 
-### [Unreleased - v1.1.1]
+### [Unreleased - v1.2.0]
 
+- New: With Map Waypoint Bug Fixes 1.2.0 or newer installed, SHOW ON MAP starts routing straight
+  away, with no need to open the world map. Turn off Open the Map on Show to stay in the guide.
 - Fix: District and subdistrict names are shown in your game's language, in the district list, the
   status line, the district-enter banner and the fast-travel banner. They were English for everyone.
   The names come from Cyberpunk itself, so they read the same as on the world map.

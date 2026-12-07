@@ -17,7 +17,7 @@
 //              Logo: the base-game NightCorp advert atlas, tinted to the NC brand colour.
 //              Nothing is shipped; SetAtlasResource references a base path. Text uses the
 //              raj font + main_colors.inkstyle, the same as RAMpocalypse HUD.reds.
-// Mod Version: 1.1.1
+// Mod Version: 1.2.0
 // Credits: Spuddeh (NCZoningCore)
 // ======================================================================================
 

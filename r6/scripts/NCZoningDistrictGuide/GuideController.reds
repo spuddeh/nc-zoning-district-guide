@@ -15,7 +15,7 @@
 //              THE KEYBIND OPENS ONLY, IT DOES NOT TOGGLE. The ModalPopup input context swallows
 //              the key while the popup is up, and the panel owns a text input the key would
 //              otherwise be typed into. ESC closes.
-// Mod Version: 1.1.1
+// Mod Version: 1.2.0
 // Credits: Spuddeh (NCZoningCore), psiberx (Codeware), DigitalVixen (RCF, the popup pattern)
 // ======================================================================================
 
@@ -1805,7 +1805,7 @@ public class NCZDGGuidePopup extends InGamePopup {
     img.Reparent(imgBox);
 
     // --- the no-image placeholder ----------------------------------------------------------
-    // Two widgets, ICON PLUS TEXT, and the text is the load-bearing half. A texture part that
+    // Two widgets, ICON PLUS TEXT, and the text is the half that must work. A texture part that
     // does not resolve renders nothing at all, silently - so an icon-only placeholder would be
     // indistinguishable from a blank card if the atlas part name were ever wrong. The caption
     // stands on its own.

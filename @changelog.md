@@ -3,11 +3,31 @@
 All notable changes to NC Zoning District Guide are documented here.
 This project uses [semantic versioning](https://semver.org/).
 
-## [Unreleased] - 1.1.1
+## [Unreleased] - 1.2.0
 
 Requires NC Zoning Board - Core 1.2.0.
 
+### Added
+
+- SHOW ON MAP routes with no map open when Map Waypoint Bug Fixes 1.2.0 or later is installed
+  (T187). `WorldActions.SetWaypoint` calls `MappinSystem.TrackMappinByID` after registering or
+  moving the marker, when `autoTrackMarker` is on and the slot does not already hold it. The call
+  sits behind `@if(ModuleExists("MapWaypointBugFixes.Tracking"))`, a soft dependency: without it
+  the map still opens and `MapFocus` tracks the pin there. `NCZDG_FocusMarker` skips
+  `TrackMappin` for a pin already tracked. Verified in Testing: slot = marker id and a 52-point
+  route, map never opened.
+
 ### Fixed
+
+- A load no longer leaves the tracked slot on a marker the save did not keep (T200). Game 2.5
+  saves the tracked slot but not an `ApartmentVariant` pin, so the slot came back holding the
+  marker's id with no pin behind it (measured, and A/B'd against a `CustomPositionVariant` pin,
+  which is kept). `NCZDGWorldActions` now keeps the marker's id, location, title and position in
+  persistent fields (strings as `CName`: redscript rejects a persistent `String` with
+  `INVALID_PERSISTENT`). `OnPlayerAttach` looks for the pin for 10 s; a pin the save did keep is
+  adopted and its caption rewritten, otherwise the slot is untracked when it holds that id and the
+  fields are cleared. The waypoint is not recreated after a load. Verified in Testing: slot = 0
+  after the load, `[SYNC] the save did not keep marker` in the log.
 
 - Card thumbnails are no longer hidden and re-fetched on every refresh. `BindCard` called
   `SetCardImageState` unconditionally, which clears `slot.image` whether or not the incoming
@@ -66,7 +86,9 @@ Requires NC Zoning Board - Core 1.2.0.
 
 ### Changed
 
-- **The minimum Core is 1.2.0**, up from 1.1.0. `LocalizeArea` arrives in that version and `@if`
+- **The minimum Core is 1.2.0**, up from 1.1.0. `CoreBridge.reds` imports Core's `NCZoning.Api1_2`
+  version marker (guarded on `NCZoning.Api`, like every other Core import), so with an older Core
+  RedRequire names the version needed. `LocalizeArea` arrives in that version and `@if`
   cannot soften it: `ModuleExists` tests for a MODULE, not a function, so an older Core compiles
   the guarded arm and then dies on `UNRESOLVED_FN`, taking every redscript mod on the machine with
   it. Stated in the Nexus description and `release-manifest.json`.

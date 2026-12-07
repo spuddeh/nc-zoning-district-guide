@@ -9,7 +9,7 @@
 //
 //              The hook is the FastTRavelSystem blackboard bool FastTravelLoadingScreenFinished
 //              (verified from bossHealthBar.RegisterFastTravelCallback).
-// Mod Version: 1.1.1
+// Mod Version: 1.2.0
 // Credits: Spuddeh (NCZoningCore)
 // ======================================================================================
 
