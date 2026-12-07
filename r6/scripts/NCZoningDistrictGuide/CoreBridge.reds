@@ -16,6 +16,10 @@ module NCZoningDistrictGuide.Bridge
 import NCZoning.Api.*
 @if(ModuleExists("NCZoning.Api"))
 import NCZoning.Data.*
+// Requires Core 1.2 (LocalizeArea). With an older Core the compile fails here, and RedRequire
+// names the version needed instead of leaving only redscript's unresolved-function error.
+@if(ModuleExists("NCZoning.Api"))
+import NCZoning.Api1_2.*
 
 // The Layer-2 resolver. Guarded to match: its resolve funcs return ref<NCZDistrictName>,
 // a type that only exists when the core is installed.
