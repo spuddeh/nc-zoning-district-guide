@@ -47,6 +47,22 @@ Requires NC Zoning Board - Core 1.2.0.
   went with it - it was declared for a narrower cap on a card carrying a thumbnail, and no call
   site was ever written.
 
+### Changed
+
+- **The guide keybind's name is `nczdgOpenGuideKey`**, not `openGuideKey`, in both
+  `overridableUI` (`r6/input/nczdg.xml`) and `NCZDG_KeyOpenKey()` (`RCFAdapter.reds`). An
+  `overridableUI` name is global across every installed mod, so an unprefixed one shares a binding
+  with any other mod declaring it. RCF uses the row key as both the input name and the storage key,
+  and `DVRCF_Store.RestoreInto` reads only schema row keys, so a key rebound under the old name is
+  not carried over: the player gets `'` once and rebinds. The `NCZDGKeybind.openGuideKey` field
+  keeps its name, since `GetInt`/`SetInt` map the row key to it.
+
+## [1.1.1] - 2026-08-09
+
+Requires NC Zoning Board - Core 1.2.0.
+
+### Fixed
+
 - Every area name on screen is translated. A registry district or subdistrict name is English data,
   and four sites rendered one raw: `NCZDGArea.Label()` (the left nav, and the `{area}` token in the
   status line through it), `NCZDG_AreaName()` (the district-enter banner and the fast-travel arrival
@@ -86,21 +102,12 @@ Requires NC Zoning Board - Core 1.2.0.
 
 ### Changed
 
-- **The minimum Core is 1.2.0**, up from 1.1.0. `CoreBridge.reds` imports Core's `NCZoning.Api1_2`
-  version marker (guarded on `NCZoning.Api`, like every other Core import), so with an older Core
-  RedRequire names the version needed. `LocalizeArea` arrives in that version and `@if`
+- **The minimum Core is 1.2.0**, up from 1.1.0. `LocalizeArea` arrives in that version and `@if`
   cannot soften it: `ModuleExists` tests for a MODULE, not a function, so an older Core compiles
   the guarded arm and then dies on `UNRESOLVED_FN`, taking every redscript mod on the machine with
   it. Stated in the Nexus description and `release-manifest.json`.
 - German and Russian cover the 1.1.0 search panel. Both ship as their own downloads under
   `optional-files/`, so neither needs a release here to reach a player.
-- **The guide keybind's name is `nczdgOpenGuideKey`**, not `openGuideKey`, in both
-  `overridableUI` (`r6/input/nczdg.xml`) and `NCZDG_KeyOpenKey()` (`RCFAdapter.reds`). An
-  `overridableUI` name is global across every installed mod, so an unprefixed one shares a binding
-  with any other mod declaring it. RCF uses the row key as both the input name and the storage key,
-  and `DVRCF_Store.RestoreInto` reads only schema row keys, so a key rebound under the old name is
-  not carried over: the player gets `'` once and rebinds. The `NCZDGKeybind.openGuideKey` field
-  keeps its name, since `GetInt`/`SetInt` map the row key to it.
 
 ## [1.1.0] - 2026-08-07
 

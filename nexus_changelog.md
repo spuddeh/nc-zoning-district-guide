@@ -7,6 +7,15 @@ mod. The full technical detail lives in `@changelog.md`.
 
 - New: With Map Waypoint Bug Fixes 1.2.0 or newer installed, SHOW ON MAP starts routing straight
   away, with no need to open the world map. Turn off Open the Map on Show to stay in the guide.
+- Fix: Location pictures stay put while you use the guide. Typing in the search box, turning a page
+  or picking a district made every card on screen drop its picture and fetch it again, so they
+  flickered as you typed.
+- Changed: The guide keybind can no longer end up sharing a key with another mod's keybind. If you
+  changed the guide key from ' (apostrophe), it is back on ' after updating: set it again in the
+  F8 panel.
+
+### v1.1.1
+
 - Fix: District and subdistrict names are shown in your game's language, in the district list, the
   status line, the district-enter banner and the fast-travel banner. They were English for everyone.
   The names come from Cyberpunk itself, so they read the same as on the world map.
@@ -14,15 +23,10 @@ mod. The full technical detail lives in `@changelog.md`.
   1440p screen, so on 1080p it appeared two thirds of the way down, over the quick-slot icons. It
   now sits in the same spot as the banner you get walking across a district boundary.
 - Fix: The SHOWING tooltip no longer mentions Cyber Engine Tweaks, which the mod stopped needing.
-- Fix: Location pictures stay put while you use the guide. Typing in the search box, turning a page
-  or picking a district made every card on screen drop its picture and fetch it again, so they
-  flickered as you typed.
 - Changed: NC Zoning Board - Core 1.2.0 or newer is now required. An older Core stops every
   redscript mod on your machine from loading, so update both together.
 - Changed: The German and Russian translations cover the search panel added in 1.1.0.
-- Changed: The guide keybind can no longer end up sharing a key with another mod's keybind. If you
-  changed the guide key from ' (apostrophe), it is back on ' after updating: set it again in the
-  F8 panel.
+- Added: French translation, thanks Akiway
 
 ### v1.1.0
 
