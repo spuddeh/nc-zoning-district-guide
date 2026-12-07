@@ -33,10 +33,11 @@
 //              that off. From then on the guide repositions the same pin and the trail follows.
 //              SetWaypoint therefore MOVES the existing mappin and never creates a second.
 //
-//              A SAVE KEEPS THE PIN, AND ITS TRACKING, BUT NOT ITS CAPTION. The id is kept in
-//              persistent fields, so after a load the system takes the restored pin back and
-//              writes its caption again. Without that the pin would stay on the map as a plain
-//              apartment icon that nothing can name or remove.
+//              A SAVE KEEPS THE TRACKED SLOT. On game 2.5 it does not keep this ApartmentVariant
+//              pin, so the slot can come back holding an id with no pin behind it. The id is kept in
+//              persistent fields: after a load, a pin the save did restore is taken back and its
+//              caption written again, and a slot left holding the id of a pin it did not restore is
+//              emptied.
 //
 //              A CLEAR DESTROYS IT, in three steps - see ClearWaypoint. A deactivated mappin that is
 //              kept is one the player can still see on the minimap and HUD.
@@ -178,9 +179,9 @@ public class NCZDGWorldActions extends ScriptableSystem {
     NCZDGLog("[MARK] tracked the waypoint without the map");
   }
 
-  // A loaded save puts the marker back before the player is attached, while the fields that name it
-  // are not persistent. Taking it back is retried a few times, because a restored pin can take a
-  // moment to appear in the MappinSystem.
+  // A loaded save can put the marker back, while the fields that name it are not persistent. Taking
+  // it back is retried a few times, because a restored pin can take a moment to appear in the
+  // MappinSystem.
   private func OnPlayerAttach(request: ref<PlayerAttachRequest>) -> Void {
     if this.m_savedId == 0ul || this.m_mappinId.value != 0ul {
       return;
@@ -217,7 +218,13 @@ public class NCZDGWorldActions extends ScriptableSystem {
       return;
     }
     if attempt >= NCZDG_AdoptAttempts() {
-      NCZDGWarn(s"[SYNC] the save named marker id=\(this.m_savedId) and no such pin exists - forgetting it");
+      // A save keeps the tracked slot but not an ApartmentVariant pin, so the slot can come back
+      // holding an id with no pin behind it. Untrack only when the slot holds this marker's id.
+      let slot = ms.GetManuallyTrackedMappinID();
+      if slot.value == this.m_savedId {
+        ms.UntrackMappin();
+      }
+      NCZDGLog(s"[SYNC] the save did not keep marker id=\(this.m_savedId) - forgetting it");
       this.Forget();
       return;
     }
