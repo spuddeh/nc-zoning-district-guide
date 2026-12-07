@@ -4,9 +4,11 @@
 // Author: Spuddeh
 // Description: Centres the world map on the marker, and - optionally - tracks it for the player.
 //
-//              THE MAP MUST BE OPEN. A script cannot mark a mappin player-tracked: MappinSystem
+//              WITHOUT MAP WAYPOINT BUG FIXES, THE MAP MUST BE OPEN TO TRACK. Vanilla MappinSystem
 //              exposes GetManuallyTrackedMappinID and no setter, and the three functions that can
-//              do it live on WorldMapMenuGameController, which exists only while the map is open:
+//              set it live on WorldMapMenuGameController, which exists only while the map is open.
+//              With that mod installed, WorldActions.SetWaypoint has already tracked the pin, and
+//              this file only centres the map on it:
 //
 //                ZoomToMappin(BaseWorldMapMappinController)   centre the map on a pin
 //                SetSelectedMappin(BaseWorldMapMappinController)
@@ -154,8 +156,10 @@ public final func NCZDG_FocusMarker(ctrl: ref<BaseWorldMapMappinController>) -> 
   this.ZoomToMappin(ctrl);
   this.SetSelectedMappin(ctrl);
 
+  // A pin already in the tracked slot is not tracked again: it was tracked by script before the map
+  // opened, and re-tracking it here gains nothing.
   let cfg = NCZDGConfig.Get();
-  if !IsDefined(cfg) || !cfg.autoTrackMarker {
+  if !IsDefined(cfg) || !cfg.autoTrackMarker || ctrl.IsPlayerTracked() {
     NCZDGLog("[MARK] centred the map on the waypoint");
     return;
   }

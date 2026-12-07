@@ -26,16 +26,25 @@
 //                2. The GPS reads a tracked mappin's position LIVE. Move the mappin in the tracked
 //                   slot and the breadcrumb trail redraws immediately, with no map open.
 //
-//              So the waypoint is tracked from the map, as a normal game action against an ordinary
-//              POI pin - by MapFocus on the player's behalf, or by the player themselves if they
-//              turned that off. From then on the guide repositions the same pin and the trail
-//              follows. SetWaypoint therefore MOVES the existing mappin and never creates a second.
+//              With Map Waypoint Bug Fixes 1.2.0 or later installed, SetWaypoint tracks the pin
+//              itself through MappinSystem.TrackMappinByID, and no map has to open. Without it the
+//              waypoint is tracked from the map, as a normal game action against an ordinary POI
+//              pin - by MapFocus on the player's behalf, or by the player themselves if they turned
+//              that off. From then on the guide repositions the same pin and the trail follows.
+//              SetWaypoint therefore MOVES the existing mappin and never creates a second.
+//
+//              A SAVE KEEPS THE PIN, AND ITS TRACKING, BUT NOT ITS CAPTION. The id is kept in
+//              persistent fields, so after a load the system takes the restored pin back and
+//              writes its caption again. Without that the pin would stay on the map as a plain
+//              apartment icon that nothing can name or remove.
 //
 //              A CLEAR DESTROYS IT, in three steps - see ClearWaypoint. A deactivated mappin that is
 //              kept is one the player can still see on the minimap and HUD.
 // Mod Version: 1.1.1
 // Credits: Spuddeh (SimpleLocationManager, the CET original)
 // ======================================================================================
+
+import NCZoningDistrictGuide.Config.*
 
 // IMappin.GetDisplayName() returns the debugCaption, so a tag written into it identifies the marker
 // from any controller hook without a side table mapping ids to mods.
@@ -66,6 +75,14 @@ public class NCZDGWorldActions extends ScriptableSystem {
   private let m_clearPending: Bool;    // an arrival clear is already scheduled
   private let m_armed: Bool;           // the player has been outside the arrival radius since it was set
 
+  // Written into the save. NewMappinID is not a type the save is known to hold, so its value is
+  // kept as a Uint64, and a persistent field cannot be a String, so the two strings are kept as
+  // CNames. Zero means no marker was set when the game saved.
+  private persistent let m_savedId: Uint64;
+  private persistent let m_savedLoc: CName;
+  private persistent let m_savedTitle: CName;
+  private persistent let m_savedPos: Vector4;
+
   public final static func Get(gi: GameInstance) -> ref<NCZDGWorldActions> {
     return GameInstance.GetScriptableSystemsContainer(gi)
       .Get(n"NCZDGWorldActions") as NCZDGWorldActions;
@@ -86,9 +103,10 @@ public class NCZDGWorldActions extends ScriptableSystem {
     return this.m_mappinId.value != 0ul;
   }
 
-  // True once the marker holds the tracked slot. Until then it draws but does not route. The slot is
-  // fillable only from WorldMapMenuGameController, so it is filled either by the player tracking the
-  // pin on the map, or by MapFocus.reds doing it there on their behalf when autoTrackMarker is on.
+  // True once the marker holds the tracked slot. Until then it draws but does not route. With
+  // autoTrackMarker on, SetWaypoint fills the slot through Map Waypoint Bug Fixes when it is
+  // installed, and MapFocus.reds fills it from the open world map when it is not. The player can
+  // always track the pin on the map themselves.
   public func IsRouting(gi: GameInstance) -> Bool {
     if !this.HasMappin() {
       return false;
@@ -126,7 +144,84 @@ public class NCZDGWorldActions extends ScriptableSystem {
     this.m_mappinId = empty;
     this.m_pinnedId = "";
     this.m_confirmed = false;
+    this.Forget();
     NCZDGLog("[SYNC] the marker was destroyed elsewhere - releasing it");
+  }
+
+  private func Remember(title: String) -> Void {
+    this.m_savedId = this.m_mappinId.value;
+    this.m_savedLoc = StringToName(this.m_pinnedId);
+    this.m_savedTitle = StringToName(title);
+    this.m_savedPos = this.m_pinnedPos;
+  }
+
+  private func Forget() -> Void {
+    let zero: Vector4;
+    this.m_savedId = 0ul;
+    this.m_savedLoc = n"";
+    this.m_savedTitle = n"";
+    this.m_savedPos = zero;
+  }
+
+  // Fills the tracked slot without the world map, when the setting asks for it and Map Waypoint Bug
+  // Fixes provides the call. A pin already in the slot is left alone.
+  private func AutoTrack(ms: ref<MappinSystem>) -> Void {
+    let cfg = NCZDGConfig.Get();
+    if !IsDefined(cfg) || !cfg.autoTrackMarker || !NCZDG_CanTrackFromScript() {
+      return;
+    }
+    let slot = ms.GetManuallyTrackedMappinID();
+    if slot.value == this.m_mappinId.value {
+      return;
+    }
+    NCZDG_TrackFromScript(ms, this.m_mappinId);
+    NCZDGLog("[MARK] tracked the waypoint without the map");
+  }
+
+  // A loaded save puts the marker back before the player is attached, while the fields that name it
+  // are not persistent. Taking it back is retried a few times, because a restored pin can take a
+  // moment to appear in the MappinSystem.
+  private func OnPlayerAttach(request: ref<PlayerAttachRequest>) -> Void {
+    if this.m_savedId == 0ul || this.m_mappinId.value != 0ul {
+      return;
+    }
+    this.ScheduleAdopt(this.GetGameInstance(), 0);
+  }
+
+  private func ScheduleAdopt(gi: GameInstance, attempt: Int32) -> Void {
+    let cb = new NCZDGAdoptCallback();
+    cb.gi = gi;
+    cb.attempt = attempt;
+    GameInstance.GetDelaySystem(gi).DelayCallback(cb, 1.0);
+  }
+
+  public func AdoptSaved(gi: GameInstance, attempt: Int32) -> Void {
+    if this.m_savedId == 0ul || this.m_mappinId.value != 0ul {
+      return;
+    }
+    let ms = GameInstance.GetMappinSystem(gi);
+    if !IsDefined(ms) {
+      return;
+    }
+    let id: NewMappinID;
+    id.value = this.m_savedId;
+    if IsDefined(ms.GetMappin(id)) {
+      this.m_mappinId = id;
+      this.m_pinnedId = NameToString(this.m_savedLoc);
+      this.m_pinnedPos = this.m_savedPos;
+      this.m_confirmed = true;
+      this.m_armed = false;
+      let title = NameToString(this.m_savedTitle);
+      ms.SetMappinDebugCaption(id, NCZDG_MarkerCaption(title));
+      NCZDGLog(s"[SYNC] took back the saved marker on '\(title)' id=\(id.value) routing=\(this.IsRouting(gi))");
+      return;
+    }
+    if attempt >= NCZDG_AdoptAttempts() {
+      NCZDGWarn(s"[SYNC] the save named marker id=\(this.m_savedId) and no such pin exists - forgetting it");
+      this.Forget();
+      return;
+    }
+    this.ScheduleAdopt(gi, attempt + 1);
   }
 
   // Never creates a second mappin. One marker exists per session and moves between locations.
@@ -146,8 +241,10 @@ public class NCZDGWorldActions extends ScriptableSystem {
       this.m_pinnedId = locId;
       this.m_pinnedPos = pos;
       this.m_armed = false;
+      this.Remember(title);
 
       NCZDGLog(s"[MARK] moved the marker to '\(title)' \(pos) routing=\(this.IsRouting(gi))");
+      this.AutoTrack(ms);
       return true;
     }
 
@@ -188,8 +285,10 @@ public class NCZDGWorldActions extends ScriptableSystem {
     this.m_pinnedId = locId;
     this.m_pinnedPos = pos;
     this.m_armed = false;
+    this.Remember(title);
 
     NCZDGLog(s"[MARK] registered the marker on '\(title)' \(pos) id=\(this.m_mappinId.value)");
+    this.AutoTrack(ms);
     return true;
   }
 
@@ -242,8 +341,8 @@ public class NCZDGWorldActions extends ScriptableSystem {
   // sequence below does all three parts in the only order that leaves nothing: deactivate, untrack,
   // destroy.
   //
-  // The tracked slot is emptied, and the next waypoint refills it on its own - the world map is still
-  // the only thing that can fill it, but MapFocus opens the map and does exactly that.
+  // The tracked slot is emptied, and the next waypoint refills it on its own, through AutoTrack or
+  // through MapFocus on the open map.
   public func ClearWaypoint(gi: GameInstance) -> Void {
     if !this.HasPin() {
       return;
@@ -272,6 +371,7 @@ public class NCZDGWorldActions extends ScriptableSystem {
     this.m_pinnedId = "";
     this.m_confirmed = false;
     this.m_armed = false;
+    this.Forget();
     NCZDGLog("[MARK] waypoint cleared - deactivated, untracked and destroyed");
   }
 }
@@ -293,6 +393,37 @@ public class NCZDGArrivalClearCallback extends DelayCallback {
     }
   }
 }
+
+// One second apart, so a restored pin has ten seconds of game time to appear.
+public func NCZDG_AdoptAttempts() -> Int32 { return 10; }
+
+public class NCZDGAdoptCallback extends DelayCallback {
+  public let gi: GameInstance;
+  public let attempt: Int32;
+
+  public func Call() -> Void {
+    let actions = NCZDGWorldActions.Get(this.gi);
+    if IsDefined(actions) {
+      actions.AdoptSaved(this.gi, this.attempt);
+    }
+  }
+}
+
+// Map Waypoint Bug Fixes 1.2.0 and later binds the engine's queued track call to script. Without
+// it, the tracked slot can be filled only from the open world map.
+@if(ModuleExists("MapWaypointBugFixes.Tracking"))
+public func NCZDG_CanTrackFromScript() -> Bool { return true; }
+
+@if(!ModuleExists("MapWaypointBugFixes.Tracking"))
+public func NCZDG_CanTrackFromScript() -> Bool { return false; }
+
+@if(ModuleExists("MapWaypointBugFixes.Tracking"))
+public func NCZDG_TrackFromScript(ms: ref<MappinSystem>, id: NewMappinID) -> Void {
+  ms.TrackMappinByID(id);
+}
+
+@if(!ModuleExists("MapWaypointBugFixes.Tracking"))
+public func NCZDG_TrackFromScript(ms: ref<MappinSystem>, id: NewMappinID) -> Void {}
 
 // False while mounted. The game models a vehicle teleport by moving the VEHICLE and letting the
 // mount carry the player; moving a mounted player alone is unmodelled.
